@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gagandeep Kaur | Portfolio</title>
+    <style>
+        /* General Styles */
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #e8f0ff, #fefefe);
+            color: #333;
+        }
+
+        /* Navigation Bar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: white;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        nav .logo {
+            font-size: 22px;
+            font-weight: 600;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+        nav ul li a {
+            text-decoration: none;
+            color: #444;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        nav ul li a:hover {
+            color: #6c63ff;
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 10%;
+        }
+        h1, h2, h3 {
+            color: #333;
+        }
+        #home {
+            text-align: center;
+            padding-top: 120px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 25px;
+            background: #6c63ff;
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 20px;
+        }
+
+        /* Project Box */
+        .project-box {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            margin-top: 20px;
+        }
+
+        /* Skills list */
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .skill {
+            background: #6c63ff;
+            padding: 10px 15px;
+            color: white;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        /* Contact section */
+        .contact-box {
+            background: white;
+            padding: 25px;
+            width: 300px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        /* Calculator Styles */
+        #calculator button {
+            padding: 15px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            background: #6c63ff;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        #calculator button:hover{
+            background: #5750d4;
+        }
+
+        #calculator input{
+            border-radius:5px;
+            border:1px solid #ccc;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+            section {
+                padding: 60px 5%;
+            }
+            .contact-box {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Gagandeep Kaur</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#contact">Contact Me</a></li>
+        </ul>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home">
+        <h1>Hello, I'm <span style="color:#6c63ff;">Gagandeep Kaur</span></h1>
+        <p>A passionate learner and aspiring web developer.</p>
+        <a href="#projects" class="btn">View My Work</a>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2>✨ Projects</h2>
+
+        <div class="project-box">
+            <h3>📌 Calculator App</h3>
+            <p>A simple and interactive calculator built using HTML, CSS, and JavaScript.</p>
+            <p><strong>Features:</strong></p>
+            <ul>
+                <li>Basic arithmetic operations</li>
+                <li>Clean UI</li>
+                <li>Responsive design</li>
+            </ul>
+
+            <!-- Calculator Start -->
+            <div id="calculator" style="margin-top:20px; max-width:300px;">
+                <input type="text" id="calc-display" style="width:100%; padding:10px; font-size:18px; text-align:right;" disabled>
+                <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:10px; margin-top:10px;">
+                    <button onclick="press('7')">7</button>
+                    <button onclick="press('8')">8</button>
+                    <button onclick="press('9')">9</button>
+                    <button onclick="press('/')">/</button>
+
+                    <button onclick="press('4')">4</button>
+                    <button onclick="press('5')">5</button>
+                    <button onclick="press('6')">6</button>
+                    <button onclick="press('*')">*</button>
+
+                    <button onclick="press('1')">1</button>
+                    <button onclick="press('2')">2</button>
+                    <button onclick="press('3')">3</button>
+                    <button onclick="press('-')">-</button>
+
+                    <button onclick="press('0')">0</button>
+                    <button onclick="press('.')">.</button>
+                    <button onclick="calculate()">=</button>
+                    <button onclick="press('+')">+</button>
+
+                    <button onclick="clearDisplay()" style="grid-column: span 4; background:#ff4d4d; color:white;">C</button>
+                </div>
+            </div>
+            <!-- Calculator End -->
+
+        </div>
+
+        <div class="project-box">
+            <h3>📌 Portfolio Website</h3>
+            <p>A personal portfolio website showcasing projects, skills, and contact information.</p>
+            <p><strong>Features:</strong></p>
+            <ul>
+                <li>Responsive design</li>
+                <li>Clean and modern UI</li>
+                <li>Easy navigation</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2>🛠 Skills</h2>
+        <div class="skills">
+            <div class="skill">HTML</div>
+            <div class="skill">CSS</div>
+            <div class="skill">JavaScript</div>
+            <div class="skill">C&#43;&#43;</div>
+            <div class="skill">Teamwork</div>
+            <div class="skill">Problem Solving</div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2>📞 Contact Me</h2>
+        <div class="contact-box">
+            <p><strong>Name:</strong> Gagandeep Kaur</p>
+            <p><strong>Email:</strong> gaganndeep@gmail.com</p>
+            <p><strong>Phone:</strong> +91 XXXXX XXXXX</p>
+        </div>
+    </section>
+
+    <!-- Calculator Script -->
+    <script>
+        let display = document.getElementById('calc-display');
+
+        function press(value){
+            display.value += value;
+        }
+
+        function clearDisplay(){
+            display.value = '';
+        }
+
+        function calculate(){
+            try{
+                display.value = eval(display.value);
+            } catch(e){
+                display.value = 'Error';
+            }
+        }
+    </script>
+
+</body>
+</html>
